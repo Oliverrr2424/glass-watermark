@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo watermark · Liquid Glass</title>
+  <link id="sample" rel="preload" as="image" href="../../assets/wallpapers/natural-lake.webp">
+  <link rel="stylesheet" href="./style.css">
+  <script src="../../node_modules/exifreader/dist/exif-reader.js"></script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header>
+    <span aria-hidden="true"></span>
+    <h1 data-i18n="watermark.title">Photo watermark</h1>
+    <div id="langToggle" role="group"><button data-lang="en">EN</button><button data-lang="zh">中</button></div>
+  </header>
+  <main>
+    <section id="stage">
+      <p id="status" role="status"></p>
+      <canvas id="preview" data-i18n-aria="watermark.preview"></canvas>
+      <div class="caption">
+        <button id="play" hidden>◎ LIVE</button>
+        <span id="filename"></span>
+        <span id="dimensions"></span>
+        <button id="zoom" aria-pressed="false" data-i18n-aria="watermark.zoom" data-i18n-title="watermark.zoom">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+        </button>
+      </div>
+    </section>
+    <aside>
+      <fieldset id="controls">
+        <input hidden id="files" type="file" multiple accept="image/*,.heic,.heif,.mov,.mp4,.zip,.livp,video/quicktime,video/mp4,application/zip">
+        <button id="choose">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><circle cx="8" cy="10" r="1.5"/><path d="m4 18 5-5 3 3 5-6 5 6"/></svg>
+          <span data-i18n="watermark.choose"></span>
+        </button>
+        <p data-i18n="watermark.hint"></p>
+        <div id="companion" hidden>
+          <input hidden id="movieFile" type="file" accept=".mov,.mp4,video/quicktime,video/mp4">
+          <button id="attach" data-i18n="watermark.attach"></button>
+          <span id="clipName"></span>
+          <button id="remove" hidden data-i18n="watermark.remove"></button>
+        </div>
+        <div class="section">
+          <h2 data-i18n="watermark.weather"></h2>
+          <div class="segmented" id="weather" role="group" data-i18n-aria="watermark.weather">
+            <button data-weather="none" aria-pressed="true" data-i18n="watermark.none"></button>
+            <button data-weather="snow" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10m0-10L3.34 17M9 4l3 3 3-3m0 16-3-3-3 3M3.6 10.6l4.1-1.1-1.1-4.1m10.8 13.2-1.1-4.1 4.1-1.1m0-2.8-4.1-1.1 1.1-4.1M6.6 18.6l1.1-4.1-4.1-1.1"/></svg>
+              <span data-i18n="watermark.snow"></span>
+            </button>
+            <button data-weather="rain" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14A4.5 4.5 0 0 1 6 5.2a6 6 0 0 1 11 1.5A4 4 0 0 1 19 14M9 13l-2 5m7-5-3 8m7-5-1 3"/></svg>
+              <span data-i18n="watermark.rain"></span>
+            </button>
+          </div>
+        </div>
+        <div class="section">
+          <h2 data-i18n="watermark.info"></h2>
+          <div id="fields"></div>
+          <p id="privacy" data-i18n="watermark.privacy"></p>
+        </div>
+        <div class="section">
+          <h2 data-i18n="watermark.position"></h2>
+          <div class="segmented" id="position" role="group" data-i18n-aria="watermark.position">
+            <button data-pos="0" aria-pressed="false" data-i18n="watermark.left"></button>
+            <button data-pos="0.5" aria-pressed="true" data-i18n="watermark.center"></button>
+            <button data-pos="1" aria-pressed="false" data-i18n="watermark.right"></button>
+          </div>
+        </div>
+        <div class="exports">
+          <button id="save" data-i18n="watermark.save" disabled></button>
+          <button id="gif" data-i18n="watermark.gif" hidden></button>
+          <button id="pair" data-i18n="watermark.pair" hidden></button>
+        </div>
+        <p id="pairHint" data-i18n="watermark.pairHint" hidden></p>
+      </fieldset>
+    </aside>
+  </main>
+</body>
+</html>
